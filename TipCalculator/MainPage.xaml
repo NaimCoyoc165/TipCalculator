@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TipCalculator.MainPage"
+                Title="Calculadora de propina">
+
+    <VerticalStackLayout
+    Padding="20" 
+    Spacing="10">
+
+
+        <Label 
+    Text="Importe del consumo:"/>
+        <Entry 
+    Keyboard="Numeric"
+    Text="{Binding Path=ImporteDelConsumo}"/>
+
+        <Label 
+    Text="# de personas:"/>
+        <Entry 
+    Keyboard="Numeric"
+    Text="{Binding Path=NumeroDePersonas}"/>
+
+        <Label 
+    Text="% propina:"/>
+
+        <Entry 
+    Keyboard="Numeric"
+    Text="{Binding Path=PorcentajeDePropina}"/>
+
+        <HorizontalStackLayout
+    HorizontalOptions="Center"
+    Spacing="20">
+            <Button 
+    Text="Calcular"
+    Clicked="OnCalcularButtonClicked"/>
+            <Button 
+    Text="Limpiar"
+    Clicked="LimpiarInformación"/>
+        </HorizontalStackLayout>
+
+
+        <Label 
+    Text="Importe de la propina:" />
+        <Label
+    Text="{Binding ImportePropina, StringFormat='{0:C2}'}"/>
+
+        <Label 
+    Text="Propina por persona:"/>
+        <Label
+    Text="{Binding PropinaPorPersona, StringFormat='{0:C2}'}" />
+
+        <Label
+    Text="Importe total:" />
+        <Label 
+    Text="{Binding ImporteTotal, StringFormat='{0:C2}'}" />
+
+        <Label
+    Text="Importe total por persona:"/>
+        <Label 
+    Text="{Binding ImporteTotalPorPersona, StringFormat='{0:C2}'}"/>
+
+    </VerticalStackLayout>
+
+
+
+</ContentPage>
