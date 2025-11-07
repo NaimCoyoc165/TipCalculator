@@ -33,10 +33,10 @@
     Spacing="20">
             <Button 
     Text="Calcular"
-    Clicked="OnCalcularButtonClicked"/>
+    Command="{Binding Path=CalcularCommand}"/>
             <Button 
     Text="Limpiar"
-    Clicked="LimpiarInformación"/>
+    Command="{Binding Path=LimpiarCommand}"/>
         </HorizontalStackLayout>
 
 
