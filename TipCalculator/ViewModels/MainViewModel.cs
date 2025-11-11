@@ -11,7 +11,7 @@ namespace TipCalculator.ViewModels
         [ObservableProperty]
         private string _numeroDePersonas = string.Empty;
         [ObservableProperty]
-        private string _porcentajeDePropina = string.Empty;
+        private string _porcentajeDePropina = "10";
         [ObservableProperty]
         private string _importePropina = string.Empty;
         [ObservableProperty]
@@ -43,12 +43,17 @@ namespace TipCalculator.ViewModels
         private void Limpiar()
         {
             ImporteDelConsumo = string.Empty;
-            PorcentajeDePropina = string.Empty;
+            PorcentajeDePropina = "10";
             NumeroDePersonas = "1";
             ImportePropina = string.Empty;
             PropinaPorPersona = string.Empty;
             ImporteTotal = string.Empty;
             ImporteTotalPorPersona = string.Empty;
+        }
+        [RelayCommand]
+        private void SetPropina(string porcentaje)
+        {
+            PorcentajeDePropina = porcentaje;
         }
     }
 }

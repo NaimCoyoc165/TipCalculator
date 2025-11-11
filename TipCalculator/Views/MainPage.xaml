@@ -1,67 +1,147 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TipCalculator.MainPage"
-                Title="Calculadora de propina">
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+    x:Class="TipCalculator.MainPage"
+    xmlns:local="clr-namespace:TipCalculator.ViewModels"
+    x:DataType="local:MainViewModel"
+    Title="Calculadora de propina">
 
-    <VerticalStackLayout
-    Padding="20" 
-    Spacing="10">
+    <VerticalStackLayout 
+        Padding="20" 
+        Spacing="10">
 
+        <Border
+            Stroke="Gray"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 10">
+            <VerticalStackLayout Padding="10" Spacing="10">
 
-        <Label 
-    Text="Importe del consumo:"/>
-        <Entry 
-    Keyboard="Numeric"
-    Text="{Binding Path=ImporteDelConsumo}"/>
+                <Label Text="Importe del consumo:"/>
+                <Entry
+                    Keyboard="Numeric"
+                    Text="{Binding Path=ImporteDelConsumo}"/>
 
-        <Label 
-    Text="# de personas:"/>
-        <Entry 
-    Keyboard="Numeric"
-    Text="{Binding Path=NumeroDePersonas}"/>
+                <Label Text="# de personas:"/>
+                <HorizontalStackLayout Spacing="10">
+                <Entry
+                Keyboard="Numeric"
+                Text="{Binding Path=NumeroDePersonas}"
+                HorizontalOptions="FillAndExpand"/>
+                
+                <Stepper
+                Minimum="1"
+                Maximum="20"
+                Value="{Binding Path=NumeroDePersonas}"
+                BackgroundColor="LightGray"/>
+                </HorizontalStackLayout>
 
-        <Label 
-    Text="% propina:"/>
+                <HorizontalStackLayout
+                    HorizontalOptions="Center" 
+                    Spacing="16">
+                    <Button 
+                        Text="8%" 
+                        WidthRequest="70"
+                        Command="{Binding Path=SetPropinaCommand}"
+                        CommandParameter="8"/>
+                    <Button
+                        Text="10%"
+                        WidthRequest="70"
+                        Command="{Binding Path=SetPropinaCommand}"
+                        CommandParameter="10"/>
+                    <Button 
+                        Text="12.5%" 
+                        WidthRequest="70"
+                        Command="{Binding Path=SetPropinaCommand}"
+                        CommandParameter="12.5"/>
+                    <Button 
+                        Text="15%" 
+                        WidthRequest="70"
+                        Command="{Binding Path=SetPropinaCommand}"
+                        CommandParameter="15"/>
+                </HorizontalStackLayout>
 
-        <Entry 
-    Keyboard="Numeric"
-    Text="{Binding Path=PorcentajeDePropina}"/>
+                <Label Text="% propina:"/>
+                <HorizontalStackLayout Spacing="10">
+                
+                <Entry 
+                Keyboard="Numeric"
+                Text="{Binding Path=PorcentajeDePropina}"
+                HorizontalOptions="FillAndExpand"/>
+                
+                <Stepper
+                Maximum="20"
+                Increment="0.5"
+                Value="{Binding Path=PorcentajeDePropina}"
+                BackgroundColor="LightGray"/>
+                    
+            </HorizontalStackLayout>
 
-        <HorizontalStackLayout
-    HorizontalOptions="Center"
-    Spacing="20">
+            </VerticalStackLayout>
+        </Border>
+
+        <HorizontalStackLayout 
+            HorizontalOptions="Center" 
+            Spacing="20">
             <Button 
-    Text="Calcular"
-    Command="{Binding Path=CalcularCommand}"/>
+                Text="Calcular"
+                Command="{Binding Path=CalcularCommand}"/>
             <Button 
-    Text="Limpiar"
-    Command="{Binding Path=LimpiarCommand}"/>
+                Text="Limpiar"
+                Command="{Binding Path=LimpiarCommand}"/>
         </HorizontalStackLayout>
 
+        <Border
+         Stroke="Gray"
+         StrokeThickness="1"
+         StrokeShape="RoundRectangle 10">
+            <VerticalStackLayout 
+                Padding="10"
+                Spacing="10">
+                
+                <Grid 
+             ColumnDefinitions="*, Auto"
+             RowDefinitions="Auto, Auto, Auto, Auto">
 
-        <Label 
-    Text="Importe de la propina:" />
-        <Label
-    Text="{Binding ImportePropina, StringFormat='{0:C2}'}"/>
-
-        <Label 
-    Text="Propina por persona:"/>
-        <Label
-    Text="{Binding PropinaPorPersona, StringFormat='{0:C2}'}" />
-
-        <Label
-    Text="Importe total:" />
-        <Label 
-    Text="{Binding ImporteTotal, StringFormat='{0:C2}'}" />
-
-        <Label
-    Text="Importe total por persona:"/>
-        <Label 
-    Text="{Binding ImporteTotalPorPersona, StringFormat='{0:C2}'}"/>
+                <Label 
+                Text="Importe de la propina:" 
+                Grid.Row="0"
+                Grid.Column="0"/>
+                <Label 
+                Text="{Binding ImportePropina, StringFormat='{0:C2}'}" 
+                Grid.Row="0"
+                Grid.Column="1" 
+                HorizontalOptions="End"/>
+                <Label
+                Text="Propina por persona:"
+                Grid.Row="1" 
+                Grid.Column="0"/>
+                <Label
+                Text="{Binding PropinaPorPersona, StringFormat='{0:C2}'}"
+                Grid.Row="1"
+                Grid.Column="1" 
+                HorizontalOptions="End"/>
+                <Label
+                Text="Importe total:"
+                Grid.Row="2"
+                Grid.Column="0"/>
+                <Label
+                Text="{Binding ImporteTotal, StringFormat='{0:C2}'}" 
+                Grid.Row="2" 
+                Grid.Column="1" 
+                HorizontalOptions="End"/>
+                <Label
+                Text="Importe total por persona:"
+                Grid.Row="3" 
+                Grid.Column="0"/>
+                <Label 
+                Text="{Binding ImporteTotalPorPersona, StringFormat='{0:C2}'}"
+                Grid.Row="3"
+                Grid.Column="1"
+                HorizontalOptions="End"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
 
     </VerticalStackLayout>
-
-
-
 </ContentPage>
